@@ -1,5 +1,9 @@
 # LLM Agent Lab · 大语言模型智能体学习实验室
 
+[中文课程目录](README.zh-CN.md) · [English course](english/README.md)
+
+**第一次上课**　从[离线工具调用实验](快速入门.ipynb)开始。先看模型请求、程序执行和工具返回值，再进入 Function Calling、MCP 和 Skills。
+
 一个系统化的 **LLM 智能体（Agent）学习与实践仓库**，涵盖从理论入门、通信协议、核心专题实践到综合项目实战的完整学习路径。内容以中文教程（Markdown + Jupyter Notebook）为主，配合可运行的代码示例，帮助读者从零理解并动手构建智能体系统。
 
 ## 内容结构
@@ -41,7 +45,7 @@ llm-agent-lab/
 
 ### 03 · 实践篇
 
-- **[工具专题](03_实践篇/03_tools/README.md)**：Function Calling、MCP 和 Skills；中文为主，英文版在 `english/` 目录下，含天气和文件服务及 Skill 对比案例。
+- **[工具专题](03_实践篇/03_工具篇/README.md)**：Function Calling、MCP 和 Skills；中文为主，英文版在 [03_tools](english/03-practice/03_tools/README.md) 目录下，含天气和文件服务及 Skill 对比案例。
 - **记忆专题**：记忆与检索、当代 Agent 记忆系统入门，以及 Mem0 / Letta / GBrain 三个记忆项目的快速上手实战
 - **上下文工程**：上下文工程的方法与实践
 
@@ -113,19 +117,26 @@ python -m ipykernel install \
 复制根目录 [`.env.example`](.env.example) 为 `.env`（Windows 可使用 `Copy-Item .env.example .env`），再填写自己的配置：
 
 ```dotenv
+AGENT_PROVIDER=qwen
 vLLM_QWEN_BASE_URL=http://127.0.0.1:8000/v1
 vLLM_QWEN_API_KEY=
 vLLM_QWEN_MODEL_ID=my_qwen3.8_flash_next
+
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_API_KEY=
+DEEPSEEK_MODEL_ID=deepseek-flash
 OPENWEATHER_BASE_URL=https://api.openweathermap.org/data/2.5/weather
 OPENWEATHER_API_KEY=
 TAVILY_API_KEY=
 ```
 
-`03_实践篇/03_tools` 统一读取 `vLLM_QWEN_*` 配置。其他课程章节若使用独立服务，
-请按各自教程补充本地环境变量。真实 `.env`、缓存、Notebook 检查点与 MCP 恢复状态均不提交。
-密钥留空时，相关在线示例需要配置后才能运行。
+模型配置、函数调用和 LangChain 实验共用 [agent_models.py](agent_models.py)。Qwen 地址为示例，使用时填入实际 vLLM 服务地址。选择 DeepSeek 时，请求将发送到 DeepSeek 官方服务。密钥只放在本地 `.env`，无需同时配置两家服务。天气、搜索、向量和重排各自使用独立配置。
 
-各家接口的统一调用方式（含代理冲突处理）见根目录的 [`模型统一配置说明.ipynb`](模型统一配置说明.ipynb)，建议动手前先运行一遍验证连通性。
+模型配置第 4 节使用本机 Xinference。将 [.env.example](.env.example) 中的四项 `XINFERENCE_*` 配置复制到本地 `.env`，按需填写推理密钥。运行前确认 `qwen3-embedding-06b-xinference` 和 `qwen3-reranker-06b-xinference` 均已启动。
+
+各家接口的统一调用方式（含代理冲突处理）见根目录的 [`模型统一配置说明.ipynb`](模型统一配置说明.ipynb)，建议动手前先验证连通性。
+
+[查看六组实验的课堂路线与实跑结果](README.zh-CN.md#课堂路线与实测结果) · [English lab results](english/README.md#what-to-check-in-each-lab)
 
 ### 3. 开始学习
 
@@ -133,7 +144,7 @@ TAVILY_API_KEY=
 - 含 `.ipynb` 的章节需启动 Jupyter 运行：
 
 ```bash
-uv run jupyter lab   # 或 jupyter notebook
+uv run --locked jupyter lab   # 或 jupyter notebook
 ```
 
 推荐学习顺序：`00 图速览` → `01 理论篇` → `02 协议篇` → `03 实践篇` → `04 综合实战` → `05 拓展篇`。

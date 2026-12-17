@@ -1028,7 +1028,7 @@ Opened in your browser. Keep that tab to control OpenClaw.
 
 访问： http://127.0.0.1:18789/#token=0bf72bc43b13e2a9476f534bb1b8439a05d15086e7e8ed9f
 
-![image-20260328232426965](../assets/openclaw03.png)
+![image-20260328232426965](../../assets/openclaw03.png)
 
 
 
@@ -1097,13 +1097,13 @@ Opened in your browser. Keep that tab to control OpenClaw.
 
 登录飞书：打开w-claw应用
 
-![image-20260328232948556](../assets/openclaw01.png)
+![image-20260328232948556](../../assets/openclaw01.png)
 
 
 
 发送任意一条消息： 
 
-![image-20260328233215287](../assets/openclaw02.png)
+![image-20260328233215287](../../assets/openclaw02.png)
 
 在服务器端执行
 
@@ -1148,7 +1148,7 @@ Approved feishu sender ou_f0bbcebd22555d2c0e7986a32f76c29f.
 
 就可以在飞书与openclaw进行对话了
 
-![image-20260328233711461](../assets/openclaw04.png)
+![image-20260328233711461](../../assets/openclaw04.png)
 
 ### 其他
 
