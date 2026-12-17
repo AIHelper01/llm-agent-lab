@@ -24,16 +24,18 @@ Read the short introduction and try the question before opening a long example. 
 
 ## What to check in each lab
 
-Run `uv run --locked jupyter lab` from the project root. In a cell, run `import sys; print(sys.executable)`. Check that the path includes this project's `.venv`. These section runs used Python 3.12.12 and DeepSeek Flash. The template still selects Qwen by default.
+Run `uv run --locked jupyter lab` from the project root. In a cell, run `import sys; print(sys.executable)`. Check that the path includes this project's `.venv`. All sections ran on Python 3.12.12. The function calling, MCP and LangChain capstone labs used the default model, Qwen3.8-Flash-Next. Other sections used DeepSeek Flash for model calls.
 
 | Lab | Question | Observed result |
 |---|---|---|
 | First tool call | Who runs the function? | The program returned 24 for three notebooks and 40 for five. It rejected an unknown tool. |
 | Model setup | Did both clients use the same model? | Both used `deepseek-flash` and returned 4 for 2 + 2. |
 | Function calling | What changes when we offer a tool? | Without tools, `tool_calls` was empty. With tools, the model chose `get_weather`. |
-| MCP | Can the model match a direct call? | Four servers listed 28 tools. Both routes converted 09:00 in Shanghai to 01:00 UTC. |
+| MCP | Share the FC weather function through Docker | Qwen picked both tools correctly. Python checked current weather and three forecast slots. Then try Cherry Studio. |
 | Skill | Do the script and MCP agree? | The model chose forecast. Both routes returned eight periods from the same fixed test data. |
 | LangChain | What did the agent actually change? | It read five samples and suggested names. No changes were approved. Look for the pause in the approval exercise. |
+
+**MCP lab**  [Turn the weather function into a Docker service](03-practice/03_tools/02_mcp/02_mcp-practice.ipynb), then try file tools.
 
 **Live results.** On December 17, Tavily returned two web results and three news results. Python and MCP both returned live data from OpenWeather. The skill comparison uses fixed test data.
 

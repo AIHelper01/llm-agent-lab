@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "w-MCPDemo": {
+      "type": "streamableHttp",
+      "url": "http://127.0.0.1:16684/mcp"
+    },
+    "w-TimeMCP": {
+      "type": "streamableHttp",
+      "url": "http://127.0.0.1:16685/mcp"
+    }
+  }
+}

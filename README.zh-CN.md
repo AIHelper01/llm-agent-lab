@@ -10,16 +10,18 @@
 
 ## 课堂路线与实测结果
 
-从仓库根目录执行 `uv run --locked jupyter lab`。选择项目环境，在一个单元中运行 `import sys; print(sys.executable)`，确认路径包含本项目的 `.venv`。本次使用 Python 3.12.12，分章节执行，模型请求走 DeepSeek Flash。模板仍默认使用 Qwen。
+从仓库根目录执行 `uv run --locked jupyter lab`。选择项目环境，在一个单元中运行 `import sys; print(sys.executable)`，确认路径包含本项目的 `.venv`。本次分章节使用 Python 3.12.12 实跑。函数调用、MCP 和 LangChain 综合实战使用默认模型 Qwen3.8-Flash-Next，其他章节的模型请求使用 DeepSeek Flash。
 
 | 任务 | 观察什么 | 本次结果 |
 |---|---|---|
 | 离线入门 | 请求和执行分别由谁完成 | 3 × 8 得到 24，换成 5 本得到 40，未知工具返回错误 |
 | 模型配置 | SDK 与 LangChain 是否走同一路线 | 都使用 `deepseek-flash`，2 + 2 都回答 4 |
 | 函数调用 | 比较有无工具时的回答 | 没有工具时 `tool_calls` 为空。提供函数后模型选择了 `get_weather` |
-| MCP | 先列出工具，再直接调用，最后由模型选择 | 4 个服务共 28 个工具。上海 09:00 两次均转换为 UTC 01:00 |
+| MCP | 把 FC 天气函数封装成服务，部署后接入两个客户端 | Qwen 选对两个天气工具，Python 实测当前天气和 3 个预报时段，Cherry Studio 按步骤练习 |
 | Skill | 区分模型选择与工具执行 | 模型选择 forecast。固定测试数据中，脚本和 MCP 都得到 8 个预报时段 |
 | LangChain | 检查工具结果、记忆与审批 | 读取 5 个样例，生成改名建议，未批准修改。审批中断可在消息中查看 |
+
+**MCP 主线**　[从天气函数到 Docker 服务](03_%E5%AE%9E%E8%B7%B5%E7%AF%87/03_%E5%B7%A5%E5%85%B7%E7%AF%87/02_mcp/02_mcp-practice.ipynb)，再拓展到文件操作。
 
 **实测结果**　12 月 17 日复跑 Tavily，普通搜索返回 2 条结果，新闻搜索返回 3 条。Python 和 MCP 天气查询均通过 OpenWeather 实测。Skill 的固定测试数据只用于对照。
 

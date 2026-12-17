@@ -1,0 +1,22 @@
+name: w-agent-lab
+x-server: &server
+  build: .
+  restart: unless-stopped
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).close()"]
+    interval: 15s
+    timeout: 5s
+    retries: 3
+    start_period: 5s
+
+services:
+  w-demo:
+    <<: *server
+    ports: ["127.0.0.1:16684:8000"]
+  w-time:
+    <<: *server
+    command: ["python", "w-time_mcp_server.py"]
+    environment:
+      TIME_MCP_TRANSPORT: streamable-http
+      TIME_MCP_HOST: 0.0.0.0
+    ports: ["127.0.0.1:16685:8000"]

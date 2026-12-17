@@ -157,7 +157,7 @@ if __name__ == "__main__":
     mcp.run(transport="streamable-http")
 ```
 
-Use the checked-in [basic demo](cases/00_mcp-server-demo/README.md) for resources,
+Use the checked-in [basic demo](02_mcp-practice.ipynb) for resources,
 prompts and the supported startup procedure. Its time companion demonstrates stdio.
 The [weather server](cases/01_weather-mcp-server/README.md) adds input validation,
 upstream requests and bilingual summaries. The
@@ -240,3 +240,7 @@ See [practice](02_mcp-practice.ipynb) and the
 
 Reference: [MCP documentation](https://modelcontextprotocol.io/docs/learn/architecture).
 Match the documentation version to the negotiated SDK protocol version.
+
+## From development to deployment
+
+With stdio, the client starts a local process. For shared tools, Docker Compose can keep the servers running. Clients connect over Streamable HTTP. Docker manages the processes. MCP defines how clients find and call tools. [Deploy and test with Docker](02_mcp-practice.ipynb)

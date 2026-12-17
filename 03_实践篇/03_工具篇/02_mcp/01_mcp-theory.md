@@ -1798,3 +1798,6 @@ FastMCP 默认为 URL 目标使用 Streamable HTTP。如果Server仅支持Server
 fastmcp list http://localhost:8000 --transport sse
 ```
 
+## 从开发走向部署
+
+stdio 由客户端启动子进程，适合本地调试。多个客户端需要共享工具时，可以让 Docker Compose 管理常驻进程，客户端用 Streamable HTTP 连接。Docker 管理进程和环境，MCP 规定如何发现和调用工具。 [Docker 部署与验收](02_mcp-practice.ipynb)

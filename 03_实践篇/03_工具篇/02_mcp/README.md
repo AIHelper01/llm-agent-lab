@@ -10,9 +10,7 @@
 
 ## 先做哪一步？
 
-1. 在 [实战 Notebook](02_mcp-practice.ipynb) 里运行 `list_tools()`，查看每个服务的工具名和必填参数。
-2. 先故意少传参数，再修正。比较工具错误和正常返回。
-3. 直接换算时区，再让 DeepSeek 从两个工具中选择。用程序核对两个时间。
-4. 对比 [Skill 实验](../03_skills/01-skill-practice.ipynb) 中的脚本与 MCP 调用。
-
-本次发现 28 个工具，包含基础示例 2 个、时间 2 个、天气 6 个和文件 18 个。实验只调用其中一部分。
+1. 从 [Function Calling](../01_function-calling/01_fc-practice.ipynb) 的本地天气函数接着讲。
+2. 在 [核心 Notebook](02_mcp-practice.ipynb) 中开发实况与预报两个工具，阅读服务端代码，部署 Docker，先用 Python 指定工具，再让 Qwen 从服务清单中选择工具，最后用 Cherry Studio 对照。
+3. [完整脚本和部署命令](cases/01_weather-mcp-server/lesson/README.md) 放在 cases 下。
+4. [拓展 Notebook](extended.ipynb) 保留时间、文件操作、模型选择和四服务实战。[历史示例](reference.md) 供课后参考。

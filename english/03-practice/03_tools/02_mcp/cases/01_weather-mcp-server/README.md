@@ -1,5 +1,7 @@
 # w-OpenWeather MCP
 
+Start with the [two-tool lesson](lesson/README.md) on port 16686. Below is the six-tool version on port 16681.
+
 English | [Simplified Chinese](../../../../../../03_%E5%AE%9E%E8%B7%B5%E7%AF%87/03_%E5%B7%A5%E5%85%B7%E7%AF%87/02_mcp/cases/01_weather-mcp-server/README.md)
 
 Current-weather and 5-day/3-hour forecast tools with English or Chinese output. The only entry is

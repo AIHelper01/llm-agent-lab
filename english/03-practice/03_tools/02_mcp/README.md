@@ -10,9 +10,7 @@ See the [topic index](../README.md) for setup, runnable examples and tests.
 
 ## Where to start
 
-1. Run `list_tools()` in the [practice notebook](02_mcp-practice.ipynb). Find the required inputs for each tool.
-2. Leave out one input. Compare the error with the result after you fix the call.
-3. Convert a time directly. Let DeepSeek choose between two tools and check that the times match.
-4. Compare the script and MCP routes in the [skill lab](../03_skills/01-skill-practice.ipynb).
-
-The four servers listed 28 tools. The demo has two, time has two, weather has six and files have 18. The exercises call a selection of these tools.
+1. Start with the weather function from [function calling](../01_function-calling/01_fc-practice.ipynb).
+2. In the [main notebook](02_mcp-practice.ipynb), build two tools for current weather and forecasts. Deploy with Docker. Call each tool from Python, let Qwen choose from the same list, then try Cherry Studio.
+3. Find the [full scripts and deployment commands](cases/01_weather-mcp-server/lesson/README.md) in cases.
+4. The [extended lab](extended.ipynb) covers time, files, model choice and four servers. See [earlier examples](reference.md) for more background.

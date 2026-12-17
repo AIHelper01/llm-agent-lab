@@ -1,18 +1,23 @@
-"""Timezone-aware time tools over stdio. Run: python w-time_mcp_server.py."""
+"""Run over stdio by default or set TIME_MCP_TRANSPORT=streamable-http."""
+
+import os
 
 from datetime import UTC, datetime
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from mcp.server.fastmcp import FastMCP
+from starlette.responses import JSONResponse
 
 mcp = FastMCP(
     "w-TimeMCP",
+    host=os.getenv("TIME_MCP_HOST", "127.0.0.1"),
+    port=int(os.getenv("TIME_MCP_PORT", "8000")),
     instructions=(
-        "w-TimeMCP：时区感知的时间工具，基于 stdio 传输。"
+        "w-TimeMCP：时区感知的时间工具，支持 stdio 和 Streamable HTTP。"
         "需要系统时区数据或 tzdata 才能使用 IANA 时区。"
         "\n"
-        "w-TimeMCP: timezone-aware time tools over stdio. IANA zones require system "
+        "w-TimeMCP: timezone-aware time tools over stdio or Streamable HTTP. IANA zones require system "
         "timezone data or tzdata."
     )
 )
@@ -28,6 +33,11 @@ def _error(code: str, english: str, chinese: str, language: str):
 
 def _zone(name: str):
     return UTC if name.upper() == "UTC" else ZoneInfo(name)
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request):
+    return JSONResponse({"ok": True, "server": mcp.name})
 
 
 @mcp.tool()
@@ -163,7 +173,7 @@ def convert_time(
 
 
 def run_server():
-    mcp.run(transport="stdio")
+    mcp.run(transport=os.getenv("TIME_MCP_TRANSPORT", "stdio"))
 
 
 if __name__ == "__main__":

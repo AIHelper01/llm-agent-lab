@@ -10,6 +10,7 @@ import os
 from typing import Literal
 
 from mcp.server.fastmcp import FastMCP
+from starlette.responses import JSONResponse
 
 
 # Create an MCP server
@@ -44,6 +45,11 @@ def _name(name: str, language: str = "en") -> str:
             else "Name must contain 1..200 characters."
         )
     return name
+
+
+@mcp.custom_route("/health", methods=["GET"])
+async def health(request):
+    return JSONResponse({"ok": True, "server": mcp.name})
 
 
 @mcp.tool()

@@ -13,6 +13,8 @@ AGENT_PROVIDER=qwen
 
 After a change, rerun the cells that build the client, model and agent. For a single call, use `create_model("deepseek")` or `chat_client("deepseek")`. The lab uses the selected provider only. It never switches on failure.
 
-This run used DeepSeek Flash in the project uv environment on 2026-12-16. Compare the reply without tools with the function name and arguments in the next call. This run used live weather data from OpenWeather.
+This run used Qwen3.8-Flash-Next in the project uv environment on 2026-12-17. Compare the reply without tools with the function name and arguments in the next call. This run used live weather data from OpenWeather.
 
 See the [topic index](../README.md) for setup, runnable examples and tests.
+
+**Lab order**  Understand agents → test both APIs → define the function and inputs → ask the same question twice → run the tool and return its result → compare one tool with two → [Move on to MCP](../02_mcp/02_mcp-practice.ipynb).

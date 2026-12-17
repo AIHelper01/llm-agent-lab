@@ -1,5 +1,7 @@
 # w-OpenWeather MCP
 
+课堂先用[两个工具的简版](lesson/README.md)（16686）。下文为六工具拓展版（16681）。
+
 [English](../../../../../english/03-practice/03_tools/02_mcp/cases/01_weather-mcp-server/README.md) | 简体中文
 
 正式入口仅保留 `w-openweather_mcp_server.py`，服务标识为 `w-OpenWeatherMCP`。
